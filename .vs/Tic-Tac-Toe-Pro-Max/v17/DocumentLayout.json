@@ -1,22 +1,18 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\",
+  "WorkspaceRootPath": "E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Game.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Framework\\XO-Game.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Games\\Catalog.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Games\\Catalog.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Game.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Framework\\XO-Game.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Games\\Framework\\XO_Windows.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Games\\Framework\\XO_Windows.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\BoardGame_Framework.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Framework\\BoardGame_Framework.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Windows.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Framework\\XO-Windows.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\CppProperties.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CppProperties.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,53 +27,40 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "XO-Game.cpp",
-              "DocumentMoniker": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Game.cpp",
-              "RelativeDocumentMoniker": "Framework\\XO-Game.cpp",
-              "ToolTip": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Game.cpp",
-              "RelativeToolTip": "Framework\\XO-Game.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIMAAAAhAAAAAAAAAA==",
+              "Title": "Catalog.cpp",
+              "DocumentMoniker": "E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Games\\Catalog.cpp",
+              "RelativeDocumentMoniker": "Games\\Catalog.cpp",
+              "ToolTip": "E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Games\\Catalog.cpp",
+              "RelativeToolTip": "Games\\Catalog.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-05T11:05:30.108Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "XO-Game.h",
-              "DocumentMoniker": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Game.h",
-              "RelativeDocumentMoniker": "Framework\\XO-Game.h",
-              "ToolTip": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Game.h",
-              "RelativeToolTip": "Framework\\XO-Game.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-05T11:02:59.034Z",
+              "WhenOpened": "2026-12-05T14:23:52.433Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "BoardGame_Framework.h",
-              "DocumentMoniker": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\BoardGame_Framework.h",
-              "RelativeDocumentMoniker": "Framework\\BoardGame_Framework.h",
-              "ToolTip": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\BoardGame_Framework.h",
-              "RelativeToolTip": "Framework\\BoardGame_Framework.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsBAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-05T11:01:05.278Z",
+              "Title": "CppProperties.json",
+              "DocumentMoniker": "E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\CppProperties.json",
+              "RelativeDocumentMoniker": "CppProperties.json",
+              "ToolTip": "E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\CppProperties.json",
+              "RelativeToolTip": "CppProperties.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-05T13:50:36.961Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "XO-Windows.cpp",
-              "DocumentMoniker": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Windows.cpp",
-              "RelativeDocumentMoniker": "Framework\\XO-Windows.cpp",
-              "ToolTip": "E:\\Computer Science 2nd Year\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Framework\\XO-Windows.cpp",
-              "RelativeToolTip": "Framework\\XO-Windows.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAI0AAAABAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "XO_Windows.cpp",
+              "DocumentMoniker": "E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Games\\Framework\\XO_Windows.cpp",
+              "RelativeDocumentMoniker": "Games\\Framework\\XO_Windows.cpp",
+              "ToolTip": "E:\\2nd Year Computer Science\\Object Oriented Programming\\Tic-Tac-Toe-Pro-Max\\Games\\Framework\\XO_Windows.cpp",
+              "RelativeToolTip": "Games\\Framework\\XO_Windows.cpp",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAcwAoAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-05T10:59:12.219Z",
+              "WhenOpened": "2026-12-05T13:46:33.994Z",
               "EditorCaption": ""
             },
             {

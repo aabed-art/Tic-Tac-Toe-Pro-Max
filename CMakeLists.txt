@@ -1,0 +1,55 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(TicTacToeProMax LANGUAGES CXX)
+
+# ---------------------------------------------------------------------------
+# Global C++ settings
+# ---------------------------------------------------------------------------
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
+set(FRAMEWORK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Games/Framework")
+
+# ---------------------------------------------------------------------------
+# game_core: all game rules / AI / (future) sessions, shared by every entry
+# point. This library must NEVER contain main()/WinMain() or ImGui code.
+# ---------------------------------------------------------------------------
+add_library(game_core STATIC
+    "${FRAMEWORK_DIR}/BoardGame_Framework.h"
+    "${FRAMEWORK_DIR}/XO_Game.h"
+    "${FRAMEWORK_DIR}/XO_Game.cpp"
+)
+
+target_include_directories(game_core PUBLIC "${FRAMEWORK_DIR}")
+
+# ---------------------------------------------------------------------------
+# Entry point 1: console application (main.cpp)
+# ---------------------------------------------------------------------------
+add_executable(console_app
+    "${FRAMEWORK_DIR}/main.cpp"
+)
+target_link_libraries(console_app PRIVATE game_core)
+
+# Run from the Framework folder so any data files (dic.txt, ...) resolve.
+set_target_properties(console_app PROPERTIES
+    VS_DEBUGGER_WORKING_DIRECTORY "${FRAMEWORK_DIR}"
+)
+
+# ---------------------------------------------------------------------------
+# Entry point 2: native Win32 GUI demo (XO_Windows.cpp, defines WinMain)
+# WIN32 -> /SUBSYSTEM:WINDOWS so WinMain is picked up as the entry point.
+# ---------------------------------------------------------------------------
+add_executable(xo_windows_demo WIN32
+    "${FRAMEWORK_DIR}/XO_Windows.cpp"
+)
+target_link_libraries(xo_windows_demo PRIVATE game_core user32 gdi32)
+
+# ---------------------------------------------------------------------------
+# NOTE: XO_Windows.cpp and main.cpp cannot live in the same executable because
+# each defines an entry point. They are intentionally separate targets here.
+# ---------------------------------------------------------------------------
