@@ -1,0 +1,205 @@
+@startuml
+title Task 1 - Board Game Framework and XO Extension (UML Class Diagram)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam dpi 160
+
+package "bgf (BoardGame_Framework.h)" {
+
+  enum PlayerType {
+    HUMAN
+    RANDOM
+    AI
+  }
+
+  enum GameStatus {
+    IN_PROGRESS
+    WIN
+    LOSE
+    DRAW
+  }
+
+  class "Move<T>" as MoveT {
+    # x : int
+    # y : int
+    # symbol : T
+    # origin : optional<pair<int,int>>
+    + Move(x:int, y:int, symbol:T)
+    + Move(x:int, y:int, symbol:T, from_x:int, from_y:int)
+    + Move(x:int, y:int, symbol:T, origin:optional<pair<int,int>>)
+    + get_x() : int
+    + get_y() : int
+    + get_symbol() : T
+    + get_origin() : optional<pair<int,int>>
+    + get_from_x() : optional<int>
+    + get_from_y() : optional<int>
+    + has_origin() : bool
+  }
+
+  abstract class "Board<T>" as BoardT {
+    # rows : int
+    # columns : int
+    # board : vector<vector<T>>
+    # n_moves : int
+    + Board(rows:int, columns:int, blank:T)
+    + {abstract} update_board(move:Move<T>) : bool
+    + {abstract} is_win(player:Player<T>) : bool
+    + is_lose(player:Player<T>) : bool
+    + {abstract} is_draw(player:Player<T>) : bool
+    + game_is_over(player:Player<T>) : bool
+    + undo_move(move:Move<T>) : bool
+    + clone() : unique_ptr<Board<T>>
+    + get_valid_moves(symbol:T) : vector<Move<T>>
+    + get_display_matrix() : vector<vector<T>>
+    + get_board_matrix() : vector<vector<T>>&
+    + get_rows() : int
+    + get_columns() : int
+    + get_n_moves() : int
+    + get_cell(x:int, y:int) : T
+    + in_bounds(x:int, y:int) : bool
+  }
+
+  class "Player<T>" as PlayerT {
+    # name : string
+    # symbol : T
+    # type : PlayerType
+    # boardPtr : const Board<T>*
+    + Player(name:string, symbol:T, type:PlayerType)
+    + get_name() : string
+    + get_symbol() : T
+    + get_type() : PlayerType
+    + set_board_ptr(b:const Board<T>*)
+    + get_board_ptr() : const Board<T>*
+    + choose_move() : optional<Move<T>>
+  }
+
+  class "RandomPlayer<T>" as RandomPlayerT {
+    - rng : mt19937
+    + RandomPlayer(name:string, symbol:T)
+    + choose_move() : optional<Move<T>>
+  }
+
+  abstract class "UI<T>" as UIT {
+    + display_message(message:string)
+    + display_board_matrix(matrix:vector<vector<T>>)
+    + setup_players() : array<shared_ptr<Player<T>>,2>
+    + get_human_move(player:Player<T>) : optional<Move<T>>
+  }
+
+  class "ConsoleUI<T>" as ConsoleUIT {
+    # cell_width : int
+    # prompt_player_name(label:string) : string
+    # prompt_player_type(label:string) : PlayerType
+    + ConsoleUI(width:int=3)
+    + display_message(message:string)
+    + display_board_matrix(matrix:vector<vector<T>>)
+  }
+
+  class "GameEngine<T>" as GameEngineT {
+    - boardPtr : shared_ptr<Board<T>>
+    - players : array<shared_ptr<Player<T>>,2>
+    - ui : shared_ptr<UI<T>>
+    - current_turn : int
+    - status : GameStatus
+    - status_message : string
+    + GameEngine(board:shared_ptr<Board<T>>, players:array<...>, ui:shared_ptr<UI<T>>)
+    + get_board() : const Board<T>&
+    + get_current_player() : const Player<T>&
+    + get_status() : GameStatus
+    + get_status_message() : string
+    + submit_move(move:Move<T>) : bool
+    + step_ai() : bool
+    + run()
+  }
+}
+
+package "XO Extension (Games/Framework)" {
+
+  class XOBoard {
+    - {static} BLANK : char = ' '
+    + XOBoard()
+    + update_board(move:Move<char>) : bool
+    + undo_move(move:Move<char>) : bool
+    + is_win(player:Player<char>) : bool
+    + is_draw(player:Player<char>) : bool
+    + clone() : unique_ptr<Board<char>>
+    + get_valid_moves(symbol:char) : vector<Move<char>>
+  }
+
+  class XOMinimaxPlayer {
+    - opponent_symbol() : char
+    - minimax(sim_board:Board<char>&, depth:int, is_maximizing:bool) : int
+    + XOMinimaxPlayer(name:string, symbol:char)
+    + choose_move() : optional<Move<char>>
+  }
+
+  class XOConsoleUI {
+    + XOConsoleUI()
+    + setup_players() : array<shared_ptr<Player<char>>,2>
+    + get_human_move(player:Player<char>) : optional<Move<char>>
+  }
+
+  class main_cpp <<entry point>> {
+    + play_xo()
+    + main()
+  }
+
+  class XO_Windows_cpp <<WinMain / Win32 GUI>> {
+    - g_game : unique_ptr<GameEngine<char>>
+    - g_cells[3][3] : HWND
+    - g_statusText : HWND
+    + StartGame(hwnd, vsAI:bool)
+    + UpdateScreen(hwnd)
+    + WindowProc(...)
+    + WinMain(...)
+  }
+}
+
+' --- Inheritance / realization ---
+RandomPlayerT --|> PlayerT
+ConsoleUIT ..|> UIT
+XOBoard --|> BoardT : <<bind>> <T=char>
+XOMinimaxPlayer --|> PlayerT : <<bind>> <T=char>
+XOConsoleUI --|> ConsoleUIT : <<bind>> <T=char>
+
+' --- Core associations / composition ---
+GameEngineT o--> "1" BoardT : boardPtr
+GameEngineT o--> "2" PlayerT : players
+GameEngineT o--> "0..1" UIT : ui
+PlayerT --> BoardT : boardPtr (non-owning)
+PlayerT --> PlayerType
+GameEngineT --> GameStatus
+BoardT ..> MoveT : uses
+BoardT ..> PlayerT : checks win/draw
+UIT ..> PlayerT : reads/prompts
+GameEngineT ..> MoveT : submit_move()
+
+' --- XO usage ---
+main_cpp ..> XOConsoleUI : creates
+main_cpp ..> XOBoard : creates
+main_cpp ..> GameEngineT : creates & run()
+XOConsoleUI ..> XOMinimaxPlayer : creates (AI choice)
+XOConsoleUI ..> RandomPlayerT : creates (Random choice)
+XOConsoleUI ..> PlayerT : creates (Human choice)
+
+XO_Windows_cpp ..> XOBoard : creates
+XO_Windows_cpp ..> XOMinimaxPlayer : creates (vs AI)
+XO_Windows_cpp ..> PlayerT : creates (Human)
+XO_Windows_cpp ..> GameEngineT : submit_move()/step_ai()
+XOMinimaxPlayer ..> XOBoard : clone()/undo_move()/get_valid_moves()
+
+note right of GameEngineT
+  Shared controller for both versions:
+  - Console: run() + UI<T>
+  - GUI: submit_move() + step_ai()
+  BoardGame_Framework.h is unchanged.
+end note
+
+note bottom of XO_Windows_cpp
+  GUI version does not use UI<T>.
+  It reads board state from GameEngine/Board
+  and sends moves on button clicks.
+end note
+
+@enduml
