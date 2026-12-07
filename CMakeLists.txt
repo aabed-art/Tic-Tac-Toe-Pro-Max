@@ -50,6 +50,21 @@ add_executable(xo_windows_demo WIN32
 target_link_libraries(xo_windows_demo PRIVATE game_core user32 gdi32)
 
 # ---------------------------------------------------------------------------
+# Entry point 3: Part 1 Console Suite (single-folder app in Games/Programs)
+# ---------------------------------------------------------------------------
+set(PROGRAM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Games/Programs")
+add_executable(board_games_app
+    "${PROGRAM_DIR}/BoardGame_Framework.h"
+    "${PROGRAM_DIR}/main.cpp"
+    "${PROGRAM_DIR}/Ultimate_Game.h"
+    "${PROGRAM_DIR}/Ultimate_Game.cpp"
+)
+target_include_directories(board_games_app PRIVATE "${PROGRAM_DIR}")
+set_target_properties(board_games_app PROPERTIES
+    VS_DEBUGGER_WORKING_DIRECTORY "${PROGRAM_DIR}"
+)
+
+# ---------------------------------------------------------------------------
 # NOTE: XO_Windows.cpp and main.cpp cannot live in the same executable because
 # each defines an entry point. They are intentionally separate targets here.
 # ---------------------------------------------------------------------------
