@@ -1,24 +1,24 @@
 // File with team details and who did which part of the code
-SECTION:       S05
+SECTION:       S35, S36
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      CS213_A3_Part1_S35,S36_20250523_20250631_20250653_20251217.zip
 
-ID1:           20250001
-NAME1:         Full Name
-FILES1:        Memory.h, Memory.cpp
+ID1:           20250523
+NAME1:         Mazen Sameh Marwan Yahia
+FILES1:        Programs/Ultimate/Ultimate_Game.h, Programs/Ultimate/Ultimate_Game.cpp
 
-ID2:           20250002
-NAME2:         Full Name
-FILES2:        CPU.h, CPU.cpp
+ID2:           20250631
+NAME2:         Marwan Yahia
+FILES2:        Programs/Obstacle/Obstacle_Game.h, Programs/Obstacle/Obstacle_Game.cpp
 
-ID3:           20250003
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+ID3:           20250653
+NAME3:         Moaz Nasser
+FILES3:        (confirm exact Part 1 contribution / files)
 
-ID4:           20250004
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
+ID4:           20251217
+NAME4:         Aabed Yasser Aabed Ali
+FILES4:        Programs/main.cpp, CMakeLists.txt, TEAM.txt, CS213_A3_Part1_S35,S36_20250523_20250631_20250653_20251217.docx, Diagrams/Task1_Framework_XO_UML.mmd, Diagrams/Task1_Framework_XO_UML.png, Diagrams/Task1_Framework_XO_Design.md
 
-GITHUB:        https://github.com/...
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+GITHUB:        (add private repo link)
+VIDEO_DESIGN:  (not required for Part 1)
+VIDEO_GUI:     (not required for Part 1)

@@ -1,0 +1,24 @@
+// File with team details and who did which part of the code
+SECTION:       S35, S36
+
+ZIP_FILE:      CS213_A3_Part1_S35,S36_20250523_20250631_20250653_20251217.zip
+
+ID1:           20250523
+NAME1:         Mazen Sameh
+FILES1:        Programs/Ultimate/Ultimate_Game.h, Programs/Ultimate/Ultimate_Game.cpp
+
+ID2:           20250631
+NAME2:         Marwan Yahia
+FILES2:        Programs/Obstacle/Obstacle_Game.h, Programs/Obstacle/Obstacle_Game.cpp
+
+ID3:           20250653
+NAME3:         Moaz Nasser
+FILES3:        (confirm exact Part 1 contribution / files)
+
+ID4:           20251217
+NAME4:         Aabed Yasser
+FILES4:        Programs/main.cpp, CMakeLists.txt, Diagrams/Task1_Framework_XO_Design.md
+
+GITHUB:        https://github.com/aabed-art/Tic-Tac-Toe-Pro-Max
+VIDEO_DESIGN:  (not required for Part 1)
+VIDEO_GUI:     (not required for Part 1)
