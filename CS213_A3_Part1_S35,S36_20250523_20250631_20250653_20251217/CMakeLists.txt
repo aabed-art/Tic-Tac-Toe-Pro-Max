@@ -61,11 +61,17 @@ add_executable(board_games_app
     "${PROGRAM_DIR}/Ultimate/Ultimate_Game.cpp"
     "${PROGRAM_DIR}/Obstacle/Obstacle_Game.h"
     "${PROGRAM_DIR}/Obstacle/Obstacle_Game.cpp"
+    "${PROGRAM_DIR}/SUS/SUS_Game.h"
+    "${PROGRAM_DIR}/SUS/SUS_Game.cpp"
+    "${PROGRAM_DIR}/FourInARow/FourInARow_Game.h"
+    "${PROGRAM_DIR}/FourInARow/FourInARow_Game.cpp"
 )
 target_include_directories(board_games_app PRIVATE
     "${PROGRAM_DIR}"
     "${PROGRAM_DIR}/Ultimate"
     "${PROGRAM_DIR}/Obstacle"
+    "${PROGRAM_DIR}/SUS"
+    "${PROGRAM_DIR}/FourInARow"
 )
 set_target_properties(board_games_app PROPERTIES
     VS_DEBUGGER_WORKING_DIRECTORY "${PROGRAM_DIR}"
