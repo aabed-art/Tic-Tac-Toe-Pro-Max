@@ -61,17 +61,26 @@ add_executable(board_games_app
     "${PROGRAM_DIR}/Ultimate/Ultimate_Game.cpp"
     "${PROGRAM_DIR}/Obstacle/Obstacle_Game.h"
     "${PROGRAM_DIR}/Obstacle/Obstacle_Game.cpp"
+    "${PROGRAM_DIR}/Infinity/Infinity_Game.h"
+    "${PROGRAM_DIR}/Infinity/Infinity_Game.cpp"
     "${PROGRAM_DIR}/SUS/SUS_Game.h"
     "${PROGRAM_DIR}/SUS/SUS_Game.cpp"
     "${PROGRAM_DIR}/FourInARow/FourInARow_Game.h"
     "${PROGRAM_DIR}/FourInARow/FourInARow_Game.cpp"
+    "${PROGRAM_DIR}/Misere/Misere_Game.h"
+    "${PROGRAM_DIR}/Misere/Misere_Game.cpp"
+    "${PROGRAM_DIR}/Diamond/Diamond_Game.h"
+    "${PROGRAM_DIR}/Diamond/Diamond_Game.cpp"
 )
 target_include_directories(board_games_app PRIVATE
     "${PROGRAM_DIR}"
     "${PROGRAM_DIR}/Ultimate"
     "${PROGRAM_DIR}/Obstacle"
+    "${PROGRAM_DIR}/Infinity"
     "${PROGRAM_DIR}/SUS"
     "${PROGRAM_DIR}/FourInARow"
+    "${PROGRAM_DIR}/Misere"
+    "${PROGRAM_DIR}/Diamond"
 )
 set_target_properties(board_games_app PROPERTIES
     VS_DEBUGGER_WORKING_DIRECTORY "${PROGRAM_DIR}"
@@ -93,6 +102,11 @@ target_include_directories(part1_win32 PRIVATE
     "${PROGRAM_DIR}/Obstacle"
 )
 target_link_libraries(part1_win32 PRIVATE user32 gdi32)
+
+# ---------------------------------------------------------------------------
+# Set default Visual Studio startup project to the main console suite
+# ---------------------------------------------------------------------------
+set_property(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" PROPERTY VS_STARTUP_PROJECT board_games_app)
 
 # ---------------------------------------------------------------------------
 # NOTE: XO_Windows.cpp and main.cpp cannot live in the same executable because

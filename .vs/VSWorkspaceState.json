@@ -1,8 +1,11 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Games"
+    "\\cmake-build-debug",
+    "\\CS213_A3_Part1_S35,S36_20250523_20250631_20250653_20251217",
+    "\\CS213_A3_Part1_S35,S36_20250523_20250631_20250653_20251217\\Programs",
+    "\\CS213_A3_Part1_S35,S36_20250523_20250631_20250653_20251217\\Programs\\Infinity"
   ],
-  "SelectedNode": "\\Games\\Programs",
+  "SelectedNode": "\\CS213_A3_Part1_S35,S36_20250523_20250631_20250653_20251217\\Programs\\Infinity\\Infinity_Game.h",
   "PreviewInSolutionExplorer": false
 }

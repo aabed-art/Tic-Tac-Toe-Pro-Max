@@ -1,16 +1,22 @@
 /**
  * @file main.cpp
- * @brief Part 1 console menu for the board games suite.
+ * @brief Console menu for the FCAI board games suite.
  *
- * Includes the Task 2 group games selected for Part 1 and Task 3 individual games:
+ * Includes group and individual Tic-Tac-Toe variants:
  *  - Ultimate Tic-Tac-Toe
  *  - Obstacles Tic-Tac-Toe
+ *  - Infinity Tic-Tac-Toe (Game #11)
  *  - SUS (Game #1)
  *  - Four-in-a-Row (Game #2)
+ *  - Misere Tic-Tac-Toe (Game #5)
+ *  - Diamond Tic-Tac-Toe (Game #6)
  */
 
 #include "BoardGame_Framework.h"
+#include "Diamond_Game.h"
 #include "FourInARow_Game.h"
+#include "Infinity_Game.h"
+#include "Misere_Game.h"
 #include "Obstacle_Game.h"
 #include "SUS_Game.h"
 #include "Ultimate_Game.h"
@@ -67,6 +73,36 @@ namespace
         game.run();
     }
 
+    void play_infinity()
+    {
+        auto board = std::make_shared<InfinityBoard>();
+        auto ui = std::make_shared<InfinityConsoleUI>(board.get());
+        auto players = ui->setup_players();
+
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+
+    void play_misere()
+    {
+        auto board = std::make_shared<MisereBoard>();
+        auto ui = std::make_shared<MisereConsoleUI>();
+        auto players = ui->setup_players();
+
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+
+    void play_diamond()
+    {
+        auto board = std::make_shared<DiamondBoard>();
+        auto ui = std::make_shared<DiamondConsoleUI>();
+        auto players = ui->setup_players();
+
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+
 } // namespace
 
 int main()
@@ -77,15 +113,18 @@ int main()
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n\n"
                   << "==============================\n"
-                  << "   (Part 1 - Group Games)\n"
+                  << "   (Group Games)\n"
                   << "==============================\n\n"
                   << "1. Ultimate Tic-Tac-Toe\n"
-                  << "2. Obstacles Tic-Tac-Toe (6x6)\n\n"
+                  << "2. Obstacles Tic-Tac-Toe (6x6)\n"
+                  << "3. Infinity Tic-Tac-Toe (3x3)\n\n"
                   << "==============================\n"
-                  << "   (Part 2 - Individual Games)\n"
+                  << "   (Individual Games)\n"
                   << "==============================\n\n"
-                  << "3. SUS (3x3)\n"
-                  << "4. Four-in-a-Row (6x7)\n"
+                  << "4. SUS (3x3)\n"
+                  << "5. Four-in-a-Row (6x7)\n"
+                  << "6. Misere Tic-Tac-Toe (3x3)\n"
+                  << "7. Diamond Tic-Tac-Toe (5x5 Diamond)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -114,10 +153,19 @@ int main()
             play_obstacles();
             break;
         case 3:
-            play_sus();
+            play_infinity();
             break;
         case 4:
+            play_sus();
+            break;
+        case 5:
             play_four_in_a_row();
+            break;
+        case 6:
+            play_misere();
+            break;
+        case 7:
+            play_diamond();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
