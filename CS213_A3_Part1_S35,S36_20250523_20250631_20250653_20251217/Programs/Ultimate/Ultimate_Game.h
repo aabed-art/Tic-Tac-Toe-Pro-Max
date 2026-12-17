@@ -79,6 +79,22 @@ public:
     std::optional<std::pair<int, int>> get_forced_sub_board() const;
 };
 
+/**
+ * @brief Smart AI for Ultimate Tic-Tac-Toe.
+ * Uses depth-limited alpha-beta minimax (backtracking) over cloned states.
+ * Heuristic combines meta-board control and local sub-board line potential.
+ */
+class UltimateSmartPlayer : public bgf::Player<char> {
+public:
+    UltimateSmartPlayer(std::string name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
+private:
+    char opponent_symbol() const;
+    int evaluate(const UltimateBoard& b) const;
+    int minimax(UltimateBoard& b, int depth, int alpha, int beta, bool maximizing) const;
+    static constexpr int MAX_DEPTH = 5;
+};
+
 class UltimateConsoleUI : public bgf::ConsoleUI<char> {
 private:
     /// Non-owning pointer to display meta-board status and forced sub-board on the 9x9 grid.

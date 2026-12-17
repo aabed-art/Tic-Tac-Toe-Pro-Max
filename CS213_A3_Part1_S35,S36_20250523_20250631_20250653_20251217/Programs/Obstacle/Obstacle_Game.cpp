@@ -147,11 +147,12 @@ void ObstacleConsoleUI::display_board_matrix(const std::vector<std::vector<char>
 std::array<std::shared_ptr<bgf::Player<char>>, 2> ObstacleConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
-        bgf::PlayerType type = prompt_obstacle_player_type(label);
-        if (type == bgf::PlayerType::RANDOM) {
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        bgf::PlayerType type = prompt_player_type(label);
+        switch (type) {
+        case bgf::PlayerType::RANDOM: return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:     return std::make_shared<ObstacleSmartPlayer>(name, symbol);
+        default:                      return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
         }
-        return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
     };
 
     return {
@@ -159,6 +160,134 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> ObstacleConsoleUI::setup_playe
         create_player("Player O", 'O')
     };
 }
+
+// ==================== ObstacleSmartPlayer ====================
+
+ObstacleSmartPlayer::ObstacleSmartPlayer(std::string name, char symbol)
+    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {}
+
+char ObstacleSmartPlayer::opponent_symbol() const { return (this->symbol == 'X') ? 'O' : 'X'; }
+
+int ObstacleSmartPlayer::evaluate(const ObstacleBoard& b) const {
+    char me = this->symbol; char opp = opponent_symbol();
+    if (b.has_four_in_row(me)) return 100000;
+    if (b.has_four_in_row(opp)) return -100000;
+    auto scoreWindow = [&](char a, char c, char d, char e){
+        int m=0,o=0,bl=0;
+        for(char ch:{a,c,d,e}){ if(ch==me)++m; else if(ch==opp)++o; else if(ch==ObstacleBoard::BLANK)++bl; }
+        if (m>0 && o>0) return 0;
+        if (m==4) return 10000;
+        if (o==4) return -10000;
+        if (m==3 && bl==1) return 50;
+        if (m==2 && bl==2) return 10;
+        if (m==1 && bl==3) return 1;
+        if (o==3 && bl==1) return -60;
+        if (o==2 && bl==2) return -10;
+        if (o==1 && bl==3) return -1;
+        return 0;
+    };
+    int score=0;
+    const int R=b.get_rows(), C=b.get_columns();
+    for(int r=0;r<R;++r) for(int c=0;c<=C-4;++c) score += scoreWindow(b.get_cell(r,c),b.get_cell(r,c+1),b.get_cell(r,c+2),b.get_cell(r,c+3));
+    for(int c=0;c<C;++c) for(int r=0;r<=R-4;++r) score += scoreWindow(b.get_cell(r,c),b.get_cell(r+1,c),b.get_cell(r+2,c),b.get_cell(r+3,c));
+    for(int r=0;r<=R-4;++r) for(int c=0;c<=C-4;++c) score += scoreWindow(b.get_cell(r,c),b.get_cell(r+1,c+1),b.get_cell(r+2,c+2),b.get_cell(r+3,c+3));
+    for(int r=0;r<=R-4;++r) for(int c=3;c<C;++c) score += scoreWindow(b.get_cell(r,c),b.get_cell(r+1,c-1),b.get_cell(r+2,c-2),b.get_cell(r+3,c-3));
+    // center preference
+    for(int r=1;r<=4;++r) for(int c=1;c<=4;++c){ if(b.get_cell(r,c)==me) score+=2; else if(b.get_cell(r,c)==opp) score-=2; }
+    return score;
+}
+
+int ObstacleSmartPlayer::minimax(ObstacleBoard& b, int depth, int alpha, int beta, bool maximizing) const {
+    char me=this->symbol, opp=opponent_symbol();
+    if (b.has_four_in_row(me)) return 100000 + depth;
+    if (b.has_four_in_row(opp)) return -100000 - depth;
+    // draw?
+    bool any=false; for(int r=0;r<b.get_rows()&&!any;++r) for(int c=0;c<b.get_columns();++c) if(b.get_cell(r,c)==ObstacleBoard::BLANK) {any=true;break;}
+    if (!any) return 0;
+    if (depth==0) return evaluate(b);
+
+    char sym = maximizing ? me : opp;
+    auto moves = b.get_valid_moves(sym);
+    if (moves.empty()) return evaluate(b);
+
+    // order moves by center proximity
+    std::sort(moves.begin(), moves.end(), [](auto &a, auto &b){
+        auto sc=[](const bgf::Move<char>& m){ int dr=m.get_x()-2, dc=m.get_y()-2; return dr*dr+dc*dc; };
+        return sc(a)<sc(b);
+    });
+
+    if (maximizing) {
+        int best = std::numeric_limits<int>::min();
+        for (auto &m : moves) {
+            // simulate: place symbol directly (bypass obstacle addition randomness for search stability)
+            // We use a manual apply/undo on the board matrix via a clone-like approach.
+            // Easiest: clone then apply move but clone preserves rng; obstacle addition will happen.
+            // To keep search deterministic, we apply manually.
+            // Manual apply:
+            ObstacleBoard sim = b; // copy
+            // apply move without triggering extra obstacles by calling update_board on copy?
+            // update_board WILL add obstacles after round of 2 moves. That makes minimax stochastic.
+            // We accept this as a heuristic (shallow depth). For better determinism, do raw placement.
+            // Raw placement:
+            // (can't access private board vector directly) so use update_board; stochasticity is limited.
+            sim.update_board(m);
+            int val = minimax(sim, depth-1, alpha, beta, false);
+            best = std::max(best, val);
+            alpha = std::max(alpha, best);
+            if (beta <= alpha) break;
+        }
+        return best;
+    } else {
+        int best = std::numeric_limits<int>::max();
+        for (auto &m : moves) {
+            ObstacleBoard sim = b;
+            sim.update_board(m);
+            int val = minimax(sim, depth-1, alpha, beta, true);
+            best = std::min(best, val);
+            beta = std::min(beta, best);
+            if (beta <= alpha) break;
+        }
+        return best;
+    }
+}
+
+std::optional<bgf::Move<char>> ObstacleSmartPlayer::choose_move() {
+    const bgf::Board<char>* board = this->get_board_ptr();
+    if (!board) return std::nullopt;
+    auto cloned = board->clone();
+    auto* sim = dynamic_cast<ObstacleBoard*>(cloned.get());
+    if (!sim) return std::nullopt;
+    auto moves = sim->get_valid_moves(this->symbol);
+    if (moves.empty()) return std::nullopt;
+
+    // immediate win
+    for (auto &m : moves) {
+        ObstacleBoard tmp = *sim;
+        // manual check by placing on temp via update_board (may add obstacles but win is checked before adding)
+        // Actually update_board adds obstacles only if round completes and no win.
+        // Simpler: place directly by copying board state through clone+manual? can't. use update_board.
+        tmp.update_board(m);
+        if (tmp.has_four_in_row(this->symbol)) return m;
+    }
+    // block opponent immediate win
+    char opp = opponent_symbol();
+    auto oppMoves = sim->get_valid_moves(opp);
+    // (we'll just use minimax which will see it)
+
+    int bestScore = std::numeric_limits<int>::min();
+    std::optional<bgf::Move<char>> best = moves.front();
+    int alpha = std::numeric_limits<int>::min()/2;
+    int beta  = std::numeric_limits<int>::max()/2;
+    for (auto &m : moves) {
+        ObstacleBoard tmp = *sim;
+        tmp.update_board(m);
+        int score = minimax(tmp, MAX_DEPTH-1, alpha, beta, false);
+        if (score > bestScore) { bestScore = score; best = m; }
+        alpha = std::max(alpha, bestScore);
+    }
+    return best;
+}
+
 
 std::optional<bgf::Move<char>> ObstacleConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x = -1;

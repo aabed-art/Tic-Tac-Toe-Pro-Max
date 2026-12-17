@@ -15,11 +15,15 @@
 #include "BoardGame_Framework.h"
 #include "Diamond_Game.h"
 #include "FourInARow_Game.h"
+#include "FourByFour_Game.h"
+#include "FiveByFive_Game.h"
 #include "Infinity_Game.h"
 #include "Misere_Game.h"
 #include "Obstacle_Game.h"
+#include "Pyramid_Game.h"
 #include "SUS_Game.h"
 #include "Ultimate_Game.h"
+#include "Word_Game.h"
 
 #include <iostream>
 #include <limits>
@@ -103,6 +107,42 @@ namespace
         game.run();
     }
 
+    void play_four_by_four()
+    {
+        auto board = std::make_shared<FourByFourBoard>();
+        auto ui = std::make_shared<FourByFourConsoleUI>();
+        auto players = ui->setup_players();
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+
+    void play_five_by_five()
+    {
+        auto board = std::make_shared<FiveByFiveBoard>();
+        auto ui = std::make_shared<FiveByFiveConsoleUI>();
+        auto players = ui->setup_players();
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+
+    void play_pyramid()
+    {
+        auto board = std::make_shared<PyramidBoard>();
+        auto ui = std::make_shared<PyramidConsoleUI>();
+        auto players = ui->setup_players();
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+
+    void play_word()
+    {
+        auto board = std::make_shared<WordBoard>();
+        auto ui = std::make_shared<WordConsoleUI>();
+        auto players = ui->setup_players();
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+
 } // namespace
 
 int main()
@@ -125,6 +165,10 @@ int main()
                   << "5. Four-in-a-Row (6x7)\n"
                   << "6. Misere Tic-Tac-Toe (3x3)\n"
                   << "7. Diamond Tic-Tac-Toe (5x5 Diamond)\n"
+                  << "8. 4x4 Tic-Tac-Toe (Moving Tokens)\n"
+                  << "9. 5x5 Tic-Tac-Toe (Most 3-in-a-rows)\n"
+                  << "10. Pyramid Tic-Tac-Toe\n"
+                  << "11. Word Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -166,6 +210,18 @@ int main()
             break;
         case 7:
             play_diamond();
+            break;
+        case 8:
+            play_four_by_four();
+            break;
+        case 9:
+            play_five_by_five();
+            break;
+        case 10:
+            play_pyramid();
+            break;
+        case 11:
+            play_word();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

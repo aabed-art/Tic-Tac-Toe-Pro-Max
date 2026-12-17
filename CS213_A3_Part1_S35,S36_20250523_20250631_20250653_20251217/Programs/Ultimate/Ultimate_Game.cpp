@@ -348,18 +348,137 @@ void UltimateConsoleUI::display_board_matrix(const std::vector<std::vector<char>
 std::array<std::shared_ptr<bgf::Player<char>>, 2> UltimateConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
-        bgf::PlayerType type = prompt_ultimate_player_type(label);
-
-        if (type == bgf::PlayerType::RANDOM) {
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        bgf::PlayerType type = prompt_player_type(label);
+        switch (type) {
+        case bgf::PlayerType::RANDOM: return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:     return std::make_shared<UltimateSmartPlayer>(name, symbol);
+        default:                      return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
         }
-        return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
     };
 
     return {
         create_player("Player X", 'X'),
         create_player("Player O", 'O')
     };
+}
+
+// ==================== UltimateSmartPlayer ====================
+
+UltimateSmartPlayer::UltimateSmartPlayer(std::string name, char symbol)
+    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {}
+
+char UltimateSmartPlayer::opponent_symbol() const { return (this->symbol == 'X') ? 'O' : 'X'; }
+
+static int lineScore3(char a, char b, char c, char me, char opp) {
+    int m=0,o=0,e=0; for(char ch:{a,b,c}){ if(ch==me)++m; else if(ch==opp)++o; else ++e; }
+    if (m>0 && o>0) return 0;
+    if (m==3) return 100;
+    if (o==3) return -100;
+    if (m==2 && e==1) return 10;
+    if (m==1 && e==2) return 2;
+    if (o==2 && e==1) return -10;
+    if (o==1 && e==2) return -2;
+    return 0;
+}
+
+int UltimateSmartPlayer::evaluate(const UltimateBoard& b) const {
+    char me = this->symbol; char opp = opponent_symbol();
+    const auto &mb = b.get_main_board();
+    int score = 0;
+    auto evalGrid = [&](auto get){ 
+        int s=0;
+        for(int i=0;i<3;++i){
+            s += lineScore3(get(i,0),get(i,1),get(i,2),me,opp);
+            s += lineScore3(get(0,i),get(1,i),get(2,i),me,opp);
+        }
+        s += lineScore3(get(0,0),get(1,1),get(2,2),me,opp);
+        s += lineScore3(get(0,2),get(1,1),get(2,0),me,opp);
+        return s;
+    };
+    score += evalGrid([&](int r,int c){ return mb[r][c]; }) * 50;
+    if (mb[1][1]==me) score += 60; else if (mb[1][1]==opp) score -= 60;
+    for (int br=0;br<3;++br) for (int bc=0;bc<3;++bc) {
+        char st = b.get_sub_board_status(br,bc);
+        if (st == me) { score += 15; continue; }
+        if (st == opp) { score -= 15; continue; }
+        if (st == UltimateBoard::DRAW_MARK) continue;
+        int baseR = br*3, baseC = bc*3;
+        score += evalGrid([&](int r,int c){ return b.get_cell(baseR+r, baseC+c); }) ;
+    }
+    return score;
+}
+
+int UltimateSmartPlayer::minimax(UltimateBoard& b, int depth, int alpha, int beta, bool maximizing) const {
+    char me=this->symbol, opp=opponent_symbol();
+    bgf::Player<char> meP("me", me, bgf::PlayerType::AI);
+    bgf::Player<char> opP("op", opp, bgf::PlayerType::AI);
+    if (b.is_win(meP)) return 100000 - depth;
+    if (b.is_win(opP)) return depth - 100000;
+    if (b.is_draw(meP)) return 0;
+    if (depth == 0) return evaluate(b);
+
+    char sym = maximizing ? me : opp;
+    auto moves = b.get_valid_moves(sym);
+    if (moves.empty()) return evaluate(b);
+
+    std::sort(moves.begin(), moves.end(), [&](const bgf::Move<char>& a, const bgf::Move<char>& bm){
+        auto scoreMove=[&](const bgf::Move<char>& m){
+            int br=m.get_x()/3, bc=m.get_y()/3;
+            int lr=m.get_x()%3, lc=m.get_y()%3;
+            int s=0;
+            if (br==1 && bc==1) s-=3;
+            if (lr==1 && lc==1) s-=2;
+            return s;
+        };
+        return scoreMove(a) < scoreMove(bm);
+    });
+
+    if (maximizing) {
+        int best = std::numeric_limits<int>::min();
+        for (auto &m : moves) {
+            b.update_board(m);
+            int val = minimax(b, depth-1, alpha, beta, false);
+            b.undo_move(m);
+            best = std::max(best, val);
+            alpha = std::max(alpha, best);
+            if (beta <= alpha) break;
+        }
+        return best;
+    } else {
+        int best = std::numeric_limits<int>::max();
+        for (auto &m : moves) {
+            b.update_board(m);
+            int val = minimax(b, depth-1, alpha, beta, true);
+            b.undo_move(m);
+            best = std::min(best, val);
+            beta = std::min(beta, best);
+            if (beta <= alpha) break;
+        }
+        return best;
+    }
+}
+
+std::optional<bgf::Move<char>> UltimateSmartPlayer::choose_move() {
+    const bgf::Board<char>* board = this->get_board_ptr();
+    if (!board) return std::nullopt;
+    auto cloned = board->clone();
+    auto* sim = dynamic_cast<UltimateBoard*>(cloned.get());
+    if (!sim) return std::nullopt;
+    auto moves = sim->get_valid_moves(this->symbol);
+    if (moves.empty()) return std::nullopt;
+    for (auto &m : moves) { sim->update_board(m); bool w=sim->is_win(bgf::Player<char>("p",this->symbol,bgf::PlayerType::AI)); sim->undo_move(m); if (w) return m; }
+    int bestScore = std::numeric_limits<int>::min();
+    std::optional<bgf::Move<char>> best = moves.front();
+    int alpha = std::numeric_limits<int>::min()/2;
+    int beta  = std::numeric_limits<int>::max()/2;
+    for (auto &m : moves) {
+        sim->update_board(m);
+        int score = minimax(*sim, MAX_DEPTH-1, alpha, beta, false);
+        sim->undo_move(m);
+        if (score > bestScore) { bestScore = score; best = m; }
+        alpha = std::max(alpha, bestScore);
+    }
+    return best;
 }
 
 std::optional<bgf::Move<char>> UltimateConsoleUI::get_human_move(const bgf::Player<char>& player) {

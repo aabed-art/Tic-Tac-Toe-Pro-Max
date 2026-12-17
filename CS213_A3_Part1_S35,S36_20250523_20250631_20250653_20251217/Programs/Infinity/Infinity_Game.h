@@ -59,13 +59,27 @@ public:
 };
 
 /**
- * @brief Console UI for Infinity Tic-Tac-Toe (Human vs Human / Random Computer).
+ * @brief Depth-limited Minimax Smart AI for Infinity Tic-Tac-Toe.
+ * Uses backtracking (minimax + alpha-beta) over cloned states. Depth-limited
+ * because the vanish rule can create long/cyclic play.
+ */
+class InfinitySmartPlayer : public bgf::Player<char> {
+public:
+    InfinitySmartPlayer(std::string name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
+private:
+    char opponent_symbol() const;
+    int evaluate(const InfinityBoard& b) const;
+    int minimax(InfinityBoard& b, int depth, int alpha, int beta, bool maximizing) const;
+    static constexpr int MAX_DEPTH = 8;
+};
+
+/**
+ * @brief Console UI for Infinity Tic-Tac-Toe (Human / Random / Smart AI).
  */
 class InfinityConsoleUI : public bgf::ConsoleUI<char> {
 private:
     const InfinityBoard* infinity_board = nullptr;
-
-    bgf::PlayerType prompt_infinity_player_type(const std::string& label);
 
 public:
     explicit InfinityConsoleUI(const InfinityBoard* board_ptr = nullptr);
